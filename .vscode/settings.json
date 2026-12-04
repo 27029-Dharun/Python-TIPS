@@ -1,0 +1,52 @@
+{
+    "terminal.integrated.defaultProfile.windows": "PowerShell",
+    "workbench.sideBar.location": "right",
+    "window.zoomLevel": 0,
+    "editor.fontSize": 17,
+    "editor.tabSize": 4,
+    "files.autoSave": "afterDelay",
+    "files.autoSaveDelay": 1000,
+    "github.copilot.enable": {
+        "*": false
+    },
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "workbench.colorTheme": "Dark Modern",
+
+    "editor.inlineSuggest.enabled": true,
+    "editor.codeActionsOnSave": {
+        "source.organizeImports": "always"
+    },
+
+    "editor.cursorSmoothCaretAnimation": "on",
+    "editor.cursorBlinking": "smooth",
+    "editor.smoothScrolling": true,
+    "workbench.list.smoothScrolling": true,
+    "terminal.integrated.smoothScrolling": true,
+    "terminal.integrated.cursorBlinking": true,
+
+    "terminal.integrated.fontSize": 17,
+
+    "files.trimTrailingWhitespace": true,
+    "workbench.iconTheme": "vs-seti",
+
+    "editor.hover.delay": 300,
+
+    "editor.rulers": [
+        79,
+        100
+    ],
+
+    "debug.console.fontSize": 16,
+    "debug.console.lineHeight": 1.4,
+    "debug.console.wordWrap": true,
+
+    "editor.wordWrap": "on",
+    "editor.wordWrapColumn": 100,
+    "editor.wrappingIndent": "same",
+    "python.testing.pytestArgs": [
+        "tests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+
+}

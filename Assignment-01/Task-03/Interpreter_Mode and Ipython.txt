@@ -1,0 +1,23 @@
+Interpreter Mode in Python:
+    Python has an interpreter mode to run each line of the code separately in which the user can enter commands line by line 
+and execute it instantly. This is used for running small scale codes, debugging and for exploration purposes.
+    This mode can be used to run Python scripts too.
+    Use this command to open Interpreter mode in the Terminal
+        py
+    After opening, if any specific commands need to be run, enter them. If scripts are to be executed, the scripts in the current working 
+directory alone can be used.
+    Use this command to run scripts in the Interpreter mode
+        exec(open("file_name.py").read())
+    To exit the mode, exit() is used
+
+IPython:
+    IPython is an advanced mode of the already existing Interpreter(Interactive) mode. This is present as a package. To intall,
+RUn,        pip install ipython
+    After installation, run
+            ipython , to open the ipython mode.
+    The format will be
+        In [1]: \\\..Enter your code here..\\\\ ****Similar to Interpreter mode****
+    To run Python scripts, run
+        In [1]: %run file_name.py
+    To exit ipython mode, run
+        In [2]: exit()

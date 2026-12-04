@@ -1,0 +1,58 @@
+[project]
+name = "python-starter-repo"
+version = "0.1.0"
+description = ""
+authors = [{ name = "Soliton" }]
+requires-python = ">=3.12,<4"
+readme = "./docs/README.md"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.12.2,<0.13",
+    "pre-commit>=4.2.0,<5",
+    "ty>=0.0.8",
+]
+test = [
+    "pytest>=7.4.0,<8",
+    "pytest-cov>=4.1.0,<5",
+]
+
+[tool.uv]
+default-groups = [
+    "dev",
+    "test",
+]
+
+[tool.hatch.build.targets.sdist]
+include = ["src"]
+
+[tool.hatch.build.targets.wheel]
+include = ["src"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+include= [
+    "src/**/*.py",
+]
+exclude = [
+    "**/tests/**",
+]
+
+[tool.ruff.lint]
+select = [
+    "ALL"
+]
+ignore = [
+    "W191",  # indentation with tabs
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ty.src]
+include = ['src/**/*.py']
+exclude = ['**/tests/**']
