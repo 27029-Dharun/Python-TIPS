@@ -59,7 +59,8 @@ def main() -> None:
     print("Reversed words: ", reverse_words("Hello World"))
     print("Solutions to quadratic equation: ", solve_quad(a=1, b=-3, c=2))
     print(
-        "Evaluation of condition (True, False, True): ", evaluate_condition(a=True, b=False, c=True)
+        "Evaluation of condition (True, False, True): ",
+        evaluate_condition(a=True, b=False, c=True),
     )
     print(
         "Evaluation of condition (True, False, False): ",
