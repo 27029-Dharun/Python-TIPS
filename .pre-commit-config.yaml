@@ -15,6 +15,6 @@ repos:
     rev: v0.12.2
     hooks:
       - id: ruff-check
-        args: [src, --fix]
+        args: [--fix]
+
       - id: ruff-format
-        args: [src, --fix]
