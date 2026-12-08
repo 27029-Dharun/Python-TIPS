@@ -1,6 +1,6 @@
 """Performs date analysis operations."""
 
-import datetime
+from datetime import date
 
 
 def date_analysis(dates: list) -> dict:
@@ -14,7 +14,8 @@ def date_analysis(dates: list) -> dict:
     """
     convereted_date = []
     for date_string in dates:
-        date_object = datetime.strptime(date_string)
+        day, month, year = map(int, date_string.split("-"))
+        date_object = date(year, month, day)
         convereted_date.append(date_object)
 
     unique_dates = set(convereted_date)
@@ -29,8 +30,8 @@ def date_analysis(dates: list) -> dict:
         earliest_date = latest_date = None
 
     return {
-        "earliest_date": earliest_date,
-        "latest_date": latest_date,
+        "earliest_date": str(earliest_date),
+        "latest_date": str(latest_date),
         "unique_date": sorted_dates,
     }
 

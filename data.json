@@ -1,0 +1,11 @@
+[
+  {
+    "Ingredient": 0,
+    "Quantity":
+    {
+      "Ingredient": 1,
+      "Quantity": 10000,
+      "MaximumQuantity": 10000
+    }
+  }
+]
