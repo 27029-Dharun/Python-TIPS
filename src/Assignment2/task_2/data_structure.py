@@ -1,5 +1,7 @@
 """Consists of the list and dictionary operations."""
 
+from typing import Any
+
 
 def filter_primes(numbers: list[int]) -> list[int]:
     """Filters the prime numbers in the list.
@@ -31,16 +33,16 @@ def is_prime(n: int) -> bool:
     return True
 
 
-def invert_dict(input_dict: dict[any, any]) -> dict[any, list[any]]:
+def invert_dict(input_dict: dict[Any, Any]) -> dict[Any, list[Any]]:
     """Inverts a dictionary, swapping keys and values. If multiple keys have the same value.
 
     They are grouped into a list.
 
     Args:
-        input_dict (dict[any, any]): The input dictionary.
+        input_dict (dict[Any, Any]): The input dictionary.
 
     Returns:
-        dict[any, list[any]]: The inverted dictionary.
+        dict[Any, list[Any]]: The inverted dictionary.
     """
     inverted_dict = {}
 
