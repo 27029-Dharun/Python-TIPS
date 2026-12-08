@@ -32,9 +32,9 @@ def solve_quad(a: float, b: float, c: float) -> tuple:
     discriminant = b**2 - 4 * a * c
 
     if discriminant < 0:
-        return None
+        return (None, ...)
     if discriminant == 0:
-        return -b / (2 * a)
+        return (-b / (2 * a),)
     root1 = (-b + discriminant**0.5) / (2 * a)
     root2 = (-b - discriminant**0.5) / (2 * a)
     return (root1, root2)

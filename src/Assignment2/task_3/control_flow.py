@@ -30,8 +30,9 @@ def factorial(n: int) -> int:
         int: The factorial of the number.
     """
     if n < 0:
-        raise ValueError("Can't find factorial for negative numbers.")
-    if n == 0 or n == 1:
+        msg = "Can't find factorial for negative numbers."
+        raise ValueError(msg)
+    if n in {0, 1}:
         return 1
     result = 1
     for i in range(2, n + 1):
