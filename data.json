@@ -1,11 +1,12 @@
-[
-  {
-    "Ingredient": 0,
-    "Quantity":
-    {
-      "Ingredient": 1,
-      "Quantity": 10000,
-      "MaximumQuantity": 10000
-    }
-  }
-]
+{
+    "user": {
+        "name": "Dharun",
+        "address": {
+            "city": "Coimbatore"
+        }
+    },
+    "skills": [
+        "Python",
+        "Java"
+    ]
+}

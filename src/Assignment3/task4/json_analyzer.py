@@ -36,11 +36,11 @@ def flatten(obj: object, parent_key: str = "", sep: str = ".") -> dict[str, obje
     Returns:
         Any: The flattened json file.
     """
-    items: dict[str, object] = {}
+    items = {}
 
     if isinstance(obj, dict):
         for key, value in obj.items():
-            new_key = f"{parent_key}{sep}{key}" if parent_key else key
+            new_key = f"{parent_key}{sep}{key}" if parent_key else str(key)
             items.update(flatten(value, new_key, sep))
 
     elif isinstance(obj, list):
