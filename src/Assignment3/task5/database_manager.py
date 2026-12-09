@@ -4,125 +4,154 @@ import json
 from pathlib import Path
 from typing import Any
 
-DATABASE_FILE = "database.json"
+DATABASE_FILE = Path("database.json")
+
+Record = dict[str, Any]
+
+
+def load_records() -> list[Record]:
+    """Load records from the JSON database."""
+    if not DATABASE_FILE.exists():
+        DATABASE_FILE.write_text("[]", encoding="utf-8")
+
+    with DATABASE_FILE.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def save_records(records: list[Record]) -> None:
+    """Save records to the JSON database."""
+    with DATABASE_FILE.open("w", encoding="utf-8") as file:
+        json.dump(records, file, indent=4)
 
 
 def database_manager(
     command: str,
-    data: dict[str, Any] | None = None,
+    data: Record | None = None,
     record_id: int | None = None,
 ) -> None:
-    """Perform CRUD operations on a JSON database.
+    """Perform CRUD operations on the JSON database.
 
     Args:
         command (str): CREATE, READ, UPDATE, DELETE
-        data (dict | None): Record data
-        record_id (int | None): Record id
+        data (Record | None): Record data.
+        record_id (int | None): Record ID.
     """
+    records = load_records()
     command = command.upper()
 
-    if not Path.exists(DATABASE_FILE):
-        with Path.open(DATABASE_FILE, "w", encoding="utf-8") as file:
-            json.dump([], file)
-
-    with Path.open(DATABASE_FILE, "r", encoding="utf-8") as file:
-        records = json.load(file)
-
     if command == "CREATE":
+        if data is None:
+            print("Data is required for CREATE")
+            return
+
         create(data, records)
 
     elif command == "READ":
         read(record_id, records)
 
     elif command == "UPDATE":
+        if data is None or record_id is None:
+            print("Data and record_id are required for UPDATE")
+            return
+
         update(data, record_id, records)
 
     elif command == "DELETE":
+        if record_id is None:
+            print("record_id is required for DELETE")
+            return
+
         delete(record_id, records)
 
     else:
         print("Invalid command")
 
 
-def delete(record_id: int, records: object) -> None:
-    """Deletes a record from the json file.
+def create(data: Record, records: list[Record]) -> None:
+    """Create a new record.
 
     Args:
-        record_id (int): The record int to delete.
-        records (object): _description_
+        data (Record): Record to add.
+        records (list[Record]): Existing records.
     """
-    original_count = len(records)
+    if any(record["id"] == data["id"] for record in records):
+        print("Record ID already exists")
+        return
 
-    records = [record for record in records if record.get("id") != record_id]
+    records.append(data)
+    save_records(records)
 
-    if len(records) < original_count:
-        with Path.open(DATABASE_FILE, "w", encoding="utf-8") as file:
-            json.dump(records, file, indent=4)
-
-        print("DELETE successful")
-    else:
-        print("Record not found")
+    print("CREATE successful")
 
 
-def update(data: object, record_id: int, records: object) -> None:
-    """Updates a record in the database.
-
-    Args:
-        data (object): The description of the data.
-        record_id (int): The record id to read the update.
-        records (object): The records from the file.
-    """
-    updated = False
-
-    for record in records:
-        if record.get("id") == record_id:
-            record.update(data)
-            updated = True
-            break
-
-    if updated:
-        with Path.open(DATABASE_FILE, "w", encoding="utf-8") as file:
-            json.dump(records, file, indent=4)
-
-        print("UPDATE successful")
-    else:
-        print("Record not found")
-
-
-def read(record_id: int | None, records: object) -> None:
-    """Reads the entries from the database.
+def read(
+    record_id: int | None,
+    records: list[Record],
+) -> None:
+    """Read records from the database.
 
     Args:
-        record_id (int | None): The record id to read.
-        records (object): The records from the file.
+        record_id (int | None): Record ID to search.
+        records (list[Record]): Existing records.
     """
     if record_id is None:
         print("All Records:")
+
         for record in records:
-            print(record)
-    else:
-        for record in records:
-            if record.get("id") == record_id:
-                print("Record Found:")
-                print(record)
-                return
+            print(json.dumps(record, indent=4))
 
-        print("Record not found")
+        return
+
+    for record in records:
+        if record["id"] == record_id:
+            print("Record Found:")
+            print(json.dumps(record, indent=4))
+            return
+
+    print("Record not found")
 
 
-def create(data: object, records: object) -> None:
-    """Creates a object and adds it to the record.
+def update(
+    data: Record,
+    record_id: int,
+    records: list[Record],
+) -> None:
+    """Update an existing record.
 
     Args:
-        data (object): The data object to add.
-        records (object): The records existing in the file.
+        data (Record): Data to update.
+        record_id (int): Record ID to update.
+        records (list[Record]): Existing records.
     """
-    records.append(data)
+    for record in records:
+        if record["id"] == record_id:
+            record.update(data)
 
-    with Path.open(DATABASE_FILE, "w", encoding="utf-8") as file:
-        json.dump(records, file, indent=4)
+            save_records(records)
+            print("UPDATE successful")
+            return
 
-    print("CREATED successful")
+    print("Record not found")
+
+
+def delete(
+    record_id: int,
+    records: list[Record],
+) -> None:
+    """Delete a record.
+
+    Args:
+        record_id (int): Record ID to delete.
+        records (list[Record]): Existing records.
+    """
+    updated_records = [record for record in records if record["id"] != record_id]
+
+    if len(updated_records) == len(records):
+        print("Record not found")
+        return
+
+    save_records(updated_records)
+    print("DELETE successful")
 
 
 if __name__ == "__main__":
@@ -154,8 +183,14 @@ if __name__ == "__main__":
         record_id=1,
     )
 
-    database_manager("READ", record_id=1)
+    database_manager(
+        "READ",
+        record_id=1,
+    )
 
-    database_manager("DELETE", record_id=2)
+    database_manager(
+        "DELETE",
+        record_id=2,
+    )
 
     database_manager("READ")
