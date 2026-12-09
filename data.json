@@ -1,0 +1,12 @@
+{
+    "user": {
+        "name": "Dharun",
+        "address": {
+            "city": "Coimbatore"
+        }
+    },
+    "skills": [
+        "Python",
+        "Java"
+    ]
+}
