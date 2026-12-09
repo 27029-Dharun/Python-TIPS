@@ -6,16 +6,12 @@ def demonstrate_immutability() -> None:
     string = "Python"
     integer_value = 20
 
-    try:
+    """
+        Can't change the value of string and integer.
         string[0] = "M"
-    except TypeError:
-        print("String is immutable.")
 
-    try:
         integer_value[0] = 1
-    except TypeError:
-        print("Integer is immutable.")
-
+    """
     print(string)
     print(integer_value)
 
