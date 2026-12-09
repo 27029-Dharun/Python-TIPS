@@ -2,15 +2,15 @@
 
 ## Operator Precedence
 
-()
-**
-*, /, //, %
-+, -
-Comparison Operators
-not
-and
-or
-Assignment Operators
+- ()
+- **
+- *, /, //, %
+- +, -
+- Comparison Operators
+- not
+- and
+- or
+- Assignment Operators
 
 ## Associativity
 
