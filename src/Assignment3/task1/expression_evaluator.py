@@ -1,7 +1,7 @@
 """This file contains the expression evalutor."""
 
 
-def expression_evaluator(expression: str) -> float:
+def expression_evaluator(expression: str) -> None:
     """Evaluates the expression and returns a float.
 
     Args:
@@ -11,7 +11,7 @@ def expression_evaluator(expression: str) -> float:
         float: The calculated result of the expression.
     """
     try:
-        return eval(expression)  # noqa: S307
+        print(eval(expression))  # noqa: S307
 
     except ZeroDivisionError:
         msg = "Division by zero is not allowed."
@@ -23,4 +23,4 @@ def expression_evaluator(expression: str) -> float:
 
 
 if __name__ == "__main__":
-    print(expression_evaluator("3+1+1 / 0"))
+    expression_evaluator("3+1+1 / 0")

@@ -5,11 +5,11 @@ import sys
 from pathlib import Path
 
 
-def system_navigator(path: str) -> dict:
+def system_navigator(path: Path) -> dict:
     """Navigates to all the directories and collect the information.
 
     Args:
-        path (str): The path of the directory.
+        path (Path): The path of the directory.
 
     Returns:
         dict: The dictionary containing the file count information and the system information.
@@ -40,4 +40,5 @@ def system_navigator(path: str) -> dict:
 
 
 if __name__ == "__main__":
-    print(system_navigator(r"C:\Python"))
+    path = Path(r"C:\Python")
+    print(system_navigator(path))

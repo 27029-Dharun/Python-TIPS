@@ -2,7 +2,6 @@
 
 import json
 from pathlib import Path
-from typing import Any
 
 
 def json_analyzer(file_name: str) -> dict:
@@ -26,7 +25,7 @@ def json_analyzer(file_name: str) -> dict:
     }
 
 
-def flatten(obj: object, parent_key: str = "", sep: str = ".") -> json:
+def flatten(obj: object, parent_key: str = "", sep: str = ".") -> dict[str, object]:
     """Flattens the json content.
 
     Args:
@@ -35,9 +34,9 @@ def flatten(obj: object, parent_key: str = "", sep: str = ".") -> json:
         sep (str, optional): The seperator to join the nested key. Defaults to ".".
 
     Returns:
-        json: The flattened json file.
+        Any: The flattened json file.
     """
-    items: dict[str, Any] = {}
+    items: dict[str, object] = {}
 
     if isinstance(obj, dict):
         for key, value in obj.items():
