@@ -20,7 +20,9 @@ def scrap_data(url: str) -> dict[str, str]:
 
     wiki_links = [a for a in a_tags if a.has_attr("href")]
 
-    return {a.get_text(strip=True): a["href"] for a in wiki_links if a.get_text(strip=True)}
+    return {
+        str(a.get_text(strip=True)): str(a["href"]) for a in wiki_links if a.get_text(strip=True)
+    }
 
 
 if __name__ == "__main__":
