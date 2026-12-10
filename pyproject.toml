@@ -48,6 +48,8 @@ select = [
 ]
 ignore = [
     "W191",  # indentation with tabs
+    "CPY001",
+    "T201",
 ]
 
 [tool.ruff.lint.pydocstyle]
