@@ -14,7 +14,6 @@ def scrap_data(url: str) -> str:
         str: The string to return from the page.
     """
     data = requests.get(url, verify=False, timeout=10)  # noqa: S501
-
     soup = BeautifulSoup(data.text, "html.parser")
     content = soup.find("div", attrs={"class": "mw-aria-live-region"})
 
