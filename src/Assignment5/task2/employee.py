@@ -43,11 +43,4 @@ class Employee:
 
     def __str__(self) -> str:
         """Return a readable employee representation."""
-        return (
-            f"Employee("
-            f"id={self.employee_id}, "
-            f"name='{self.name}', "
-            f"position='{self.position}', "
-            f"salary={self.salary}"
-            f")"
-        )
+        return f"Employee(id={self.employee_id}, name='{self.name}', salary={self.salary})"

@@ -68,7 +68,7 @@ class Employee:
         """
         employee_id, name, position, salary = employee_data.split(",")
 
-        return cls(employee_id, name, position, float(salary))
+        return cls(int(employee_id), name, position, float(salary))
 
     @staticmethod
     def is_workday(day: date) -> bool:
