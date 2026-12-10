@@ -11,7 +11,7 @@ def risky_calculation() -> int:
 
     """
     number = random.randint(-10, 10)  # noqa: S311
-    return 100 / number
+    return int(100 / number)
 
 
 if __name__ == "__main__":
