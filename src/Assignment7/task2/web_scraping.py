@@ -7,7 +7,7 @@ from bs4 import BeautifulSoup
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 
-def scrap_data(url: str) -> str:
+def scrap_data(url: str) -> dict[str, str]:
     """Scraps the webpage and return the text.
 
     Args:
