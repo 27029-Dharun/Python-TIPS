@@ -35,6 +35,8 @@ MANIFEST
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt
+/src/Assignment9/app_a/.venv-app-a/
+/src/Assignment9/app_b/.venv-app-b/
 
 # Unit test / coverage reports
 htmlcov/
