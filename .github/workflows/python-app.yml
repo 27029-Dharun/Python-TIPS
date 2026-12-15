@@ -63,8 +63,8 @@ jobs:
       run: uv pip install --python .venv_b -r src/Assignment9/app_b/requirements.txt
       shell: bash
 
-    - name: Install App_C requirements
-      run: uv pip install --python .venv_c -r src/Assignment9/app_c/requirements.txt
+    - name: Install packages for Ty
+      run: uv pip install --python .venv/Scripts/python.exe numpy pandas matplotlib
       shell: bash
 
     - name: Verify Click Versions
