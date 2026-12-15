@@ -46,3 +46,32 @@ jobs:
     - name: Run Test Cases and Code Coverage with PyTest
       run: bash .github/workflows/run_python_pytest.sh
       shell: bash
+
+    # Create separate virtual environments
+    - name: Create Virtual Environments
+      run: |
+        uv venv .venv_a --python ${{ matrix.python-version }}
+        uv venv .venv_b --python ${{ matrix.python-version }}
+      shell: bash
+
+    - name: Install Click 7.0
+      run: uv pip install --python .venv_a -r src/Assignment9/app_a/requirements.txt
+      shell: bash
+
+    - name: Install Click 8.0
+      run: uv pip install --python .venv_b -r src/Assignment9/app_b/requirements.txt
+      shell: bash
+
+    - name: Verify Click Versions
+      run: |
+        uv pip show --python .venv_a click
+        uv pip show --python .venv_b click
+      shell: bash
+
+    - name: Run App_A
+      run: .venv_a/Scripts/python.exe src/Assignment9/app_a/app_a.py --name Dharun
+      shell: bash
+
+    - name: Run App_B
+      run: .venv_b/Scripts/python.exe src/Assignment9/app_b/app_b.py --color blue
+      shell: bash
