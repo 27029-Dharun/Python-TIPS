@@ -52,6 +52,7 @@ jobs:
       run: |
         uv venv .venv_a --python ${{ matrix.python-version }}
         uv venv .venv_b --python ${{ matrix.python-version }}
+        uv venv .venv_c --python ${{ matrix.python-version }}
       shell: bash
 
     - name: Install Click 7.0
@@ -60,6 +61,10 @@ jobs:
 
     - name: Install Click 8.0
       run: uv pip install --python .venv_b -r src/Assignment9/app_b/requirements.txt
+      shell: bash
+
+    - name: Install App_C requirements
+      run: uv pip install --python .venv_c -r src/Assignment9/app_c/requirements.txt
       shell: bash
 
     - name: Verify Click Versions
