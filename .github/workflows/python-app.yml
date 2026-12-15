@@ -73,5 +73,5 @@ jobs:
       shell: bash
 
     - name: Run App_B
-      run: .venv_b/Scripts/python.exe src/Assignment9/app_b/app_b.py --color blue
+      run: .venv_b/Scripts/python.exe src/Assignment9/app_b/app_b.py --name Dharun
       shell: bash
