@@ -1,9 +1,13 @@
 """Basic tools for cleaning and transforming data."""
 
 from collections.abc import Iterable
-from typing import TypeVar
+from typing import Protocol, Self
 
-T = TypeVar("T")
+
+class _SupportsRichComparison(Protocol):
+    """Protocol for values that can be ordered by less-than comparisons."""
+
+    def __lt__(self, other: Self, /) -> bool: ...
 
 
 def remove_duplicates[T](values: Iterable[T]) -> list[T]:
@@ -20,6 +24,10 @@ def remove_missing_values[T](values: Iterable[T | None]) -> list[T]:
     ]
 
 
-def sort_values[T](values: Iterable[T], *, reverse: bool = False) -> list[T]:
+def sort_values[T: _SupportsRichComparison](
+    values: Iterable[T],
+    *,
+    reverse: bool = False,
+) -> list[T]:
     """Return values sorted in ascending order by default."""
     return sorted(values, reverse=reverse)
