@@ -15,7 +15,7 @@ jobs:
     strategy:
       matrix:
         os: [windows-latest]
-        python-version: ["3.11.x", "3.12.x"]
+        python-version: ["3.11", "3.12"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
 
@@ -45,4 +45,38 @@ jobs:
     # Running test cases with code coverage
     - name: Run Test Cases and Code Coverage with PyTest
       run: bash .github/workflows/run_python_pytest.sh
+      shell: bash
+
+    # Create separate virtual environments
+    - name: Create Virtual Environments
+      run: |
+        uv venv .venv_a --python ${{ matrix.python-version }}
+        uv venv .venv_b --python ${{ matrix.python-version }}
+        uv venv .venv_c --python ${{ matrix.python-version }}
+      shell: bash
+
+    - name: Install Click 7.0
+      run: uv pip install --python .venv_a -r src/Assignment9/app_a/requirements.txt
+      shell: bash
+
+    - name: Install Click 8.0
+      run: uv pip install --python .venv_b -r src/Assignment9/app_b/requirements.txt
+      shell: bash
+
+    - name: Install packages for Ty
+      run: uv pip install --python .venv/Scripts/python.exe numpy pandas matplotlib
+      shell: bash
+
+    - name: Verify Click Versions
+      run: |
+        uv pip show --python .venv_a click
+        uv pip show --python .venv_b click
+      shell: bash
+
+    - name: Run App_A
+      run: .venv_a/Scripts/python.exe src/Assignment9/app_a/app_a.py --name Dharun
+      shell: bash
+
+    - name: Run App_B
+      run: .venv_b/Scripts/python.exe src/Assignment9/app_b/app_b.py --name Dharun
       shell: bash
