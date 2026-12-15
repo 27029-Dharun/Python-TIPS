@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from src.TechFellowTools import find_shortest_path, is_graph_connected
 from src.TechFellowTools.data_tools import remove_duplicates, remove_missing_values, sort_values
 from src.TechFellowTools.math_tools import matrix_multiply, transpose_matrix
 from src.TechFellowTools.string_tools import count_vowels, is_palindrome
@@ -27,3 +28,12 @@ if __name__ == "__main__":
         print(fruit, "is not a palindrome")
 
     print("Number of vowels in", fruit, count_vowels(fruit))
+
+    graph = {
+        "A": ["B", "C"],
+        "B": ["A", "D"],
+        "C": ["A", "D"],
+        "D": ["B", "C"],
+    }
+    print("Shortest path from A to D:", find_shortest_path(graph, "A", "D"))
+    print("Is the graph connected?", is_graph_connected(graph))
