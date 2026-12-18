@@ -1,0 +1,155 @@
+[
+    {
+        "url": "https://www.geeksforgeeks.org/operating-systems/introduction-of-process-synchronization/",
+        "title": "Process Synchronization in Operating System - GeeksforGeeks",
+        "headings": [
+            "Process Synchronization in Operating System"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://www.geeksforgeeks.org/operating-systems/introduction-of-deadlock-in-operating-system/",
+        "title": "Deadlock in Operating System - GeeksforGeeks",
+        "headings": [
+            "Deadlock in Operating System"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://www.geeksforgeeks.org/operating-systems/classical-ipc-problems/",
+        "title": "Classical IPC Problems - GeeksforGeeks",
+        "headings": [
+            "Classical IPC Problems",
+            "1. Producer-Consumer Problem",
+            "2. Reader-Writer Problem",
+            "3. Dining Philosophers Problem",
+            "4. Sleeping Barber Problem"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://www.geeksforgeeks.org/operating-systems/multithreading-in-operating-system/",
+        "title": "Multithreading in OS - Different Models - GeeksforGeeks",
+        "headings": [
+            "Multithreading in OS - Different Models",
+            "How are User Threads Mapped with Kernel Threads?",
+            "Is Multithreading Possible Without OS Support?",
+            "Applications"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://www.geeksforgeeks.org/operating-systems/solutions-to-critical-section-problem/",
+        "title": "Solutions to Process Synchronization Problems - GeeksforGeeks",
+        "headings": [
+            "Solutions to Process Synchronization Problems",
+            "Types",
+            "1. Interrupt Disable",
+            "2. Lock",
+            "3. Semaphores and Monitors"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://www.geeksforgeeks.org/operating-systems/cpu-scheduling-in-operating-systems/",
+        "title": "CPU Scheduling in Operating Systems - GeeksforGeeks",
+        "headings": [
+            "CPU Scheduling in Operating Systems"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://www.geeksforgeeks.org/operating-systems/handling-deadlocks/",
+        "title": "Handling Deadlocks - GeeksforGeeks",
+        "headings": [
+            "Handling Deadlocks",
+            "Methods of Handling Deadlocks"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://quotes.toscrape.com/",
+        "title": "Quotes to Scrape",
+        "headings": [
+            "Quotes to Scrape",
+            "Top Ten tags"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://quotes.toscrape.com/page/5/",
+        "title": "Quotes to Scrape",
+        "headings": [
+            "Quotes to Scrape",
+            "Top Ten tags"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://quotes.toscrape.com/page/3/",
+        "title": "Quotes to Scrape",
+        "headings": [
+            "Quotes to Scrape",
+            "Top Ten tags"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://quotes.toscrape.com/page/4/",
+        "title": "Quotes to Scrape",
+        "headings": [
+            "Quotes to Scrape",
+            "Top Ten tags"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://quotes.toscrape.com/page/2/",
+        "title": "Quotes to Scrape",
+        "headings": [
+            "Quotes to Scrape",
+            "Top Ten tags"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://books.toscrape.com/",
+        "title": "All products | Books to Scrape - Sandbox",
+        "headings": [
+            "All products"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://books.toscrape.com/catalogue/page-2.html",
+        "title": "All products | Books to Scrape - Sandbox",
+        "headings": [
+            "All products"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://books.toscrape.com/catalogue/page-3.html",
+        "title": "All products | Books to Scrape - Sandbox",
+        "headings": [
+            "All products"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://books.toscrape.com/catalogue/page-4.html",
+        "title": "All products | Books to Scrape - Sandbox",
+        "headings": [
+            "All products"
+        ],
+        "status": "success"
+    },
+    {
+        "url": "https://books.toscrape.com/catalogue/page-5.html",
+        "title": "All products | Books to Scrape - Sandbox",
+        "headings": [
+            "All products"
+        ],
+        "status": "success"
+    }
+]

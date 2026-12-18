@@ -5,6 +5,11 @@ description = ""
 authors = [{ name = "Soliton" }]
 requires-python = ">=3.12,<4"
 readme = "./docs/README.md"
+dependencies = [
+    "beautifulsoup4>=4.15.0",
+    "requests>=2.34.2",
+    "truststore>=0.10.5",
+]
 
 [dependency-groups]
 dev = [
@@ -48,6 +53,7 @@ select = [
 ]
 ignore = [
     "W191",  # indentation with tabs
+    "T201",
 ]
 
 [tool.ruff.lint.pydocstyle]
