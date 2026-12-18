@@ -118,10 +118,9 @@ def main(worker_count: int) -> float:
 
     start_time = time.perf_counter()
 
-    for index in range(worker_count):
+    for _ in range(worker_count):
         thread = threading.Thread(
             target=worker,
-            name=f"Worker-{index + 1}",
         )
 
         threads.append(thread)
