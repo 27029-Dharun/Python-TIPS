@@ -1,1 +1,1 @@
-"""Contains task 1 of assignment 15."""
+"""Contains task 2 of assignment 15."""

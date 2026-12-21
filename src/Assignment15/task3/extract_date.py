@@ -1,7 +1,7 @@
 """Analyze dates and repeated words in War and Peace."""
 
 import re
-from collections import Counter
+from pathlib import Path
 
 
 def extract_dates(text: str) -> None:
@@ -29,36 +29,14 @@ def extract_dates(text: str) -> None:
         print(f"{date_format}: {len(matches)}")
 
 
-def find_repeated_phrases(text: str) -> None:
-    """Find the ten most frequently repeated words or phrases.
-
-    Args:
-            text (str): The text to search from.
-    """
-    pattern = re.compile(
-        r"\b(\w+(?:[ \t]+\w+){0,2})[ \t]+\1\b",
-        re.IGNORECASE,
-    )
-
-    matches = pattern.findall(text)
-
-    counts = Counter(match.lower() for match in matches)
-
-    for phrase, count in counts.most_common(10):
-        print(f"{phrase}: {count}")
-
-
 def main() -> None:
     """Read and analyze War and Peace."""
-    file_path = "war_and_peace.txt"
+    file_path = Path(r"src\Assignment15\war_and_peace.txt")
 
     text = file_path.read_text(encoding="utf-8")
 
     print("Date Analysis:")
     extract_dates(text)
-
-    print("\nRepeated Words and Phrases:")
-    find_repeated_phrases(text)
 
 
 if __name__ == "__main__":
