@@ -6,6 +6,12 @@ authors = [{ name = "Soliton" }]
 requires-python = ">=3.12,<4"
 readme = "./docs/README.md"
 
+dependencies = [
+    "numpy==2.1.2",
+    "requests==2.32.3",
+    "truststore==0.9.2",
+]
+
 [dependency-groups]
 dev = [
     "ruff>=0.12.2,<0.13",
@@ -48,6 +54,7 @@ select = [
 ]
 ignore = [
     "W191",  # indentation with tabs
+    "T201",
 ]
 
 [tool.ruff.lint.pydocstyle]
