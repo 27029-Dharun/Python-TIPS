@@ -34,7 +34,7 @@ def solve_quad(a: float, b: float, c: float) -> tuple:
     if discriminant < 0:
         return (None, ...)
     if discriminant == 0:
-        return (-b / (2 * a),)
+        return (-b / (2 * a), -b / (2 * a))
     root1 = (-b + discriminant**0.5) / (2 * a)
     root2 = (-b - discriminant**0.5) / (2 * a)
     return (root1, root2)
@@ -51,6 +51,10 @@ def evaluate_condition(*, a: bool, b: bool, c: bool) -> bool:
     Returns:
         bool: The result of the logical evaluation.
     """
+    if a is None or b is None or c is None:
+        msg = "a, b, and c must all be provided"
+        raise ValueError(msg)
+
     return (a and b) or (b and c) or (a and c)
 
 
