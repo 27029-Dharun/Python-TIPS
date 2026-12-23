@@ -18,6 +18,14 @@ def pytest_collection_modifyitems(
     items: list[pytest.Item],
 ) -> None:
     """Skip slow tests unless explicitly enabled."""
+    order = {
+        "test_B": 0,
+        "test_C": 1,
+        "test_A": 2,
+    }
+
+    items.sort(key=lambda item: order.get(item.name, 10))
+
     if config.getoption("--run-slow"):
         return
 

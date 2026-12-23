@@ -58,6 +58,19 @@ def evaluate_condition(*, a: bool, b: bool, c: bool) -> bool:
     return (a and b) or (b and c) or (a and c)
 
 
+def divide(a: int, b: int) -> float:
+    """Divides two integer.
+
+    Args:
+        a (int): The integer number to divide.
+        b (int): The integer divisor.
+
+    Returns:
+        float: The result of the division.
+    """
+    return a / b
+
+
 def main() -> None:
     """Run sample demonstrations."""
     print("Reversed words: ", reverse_words("Hello World"))
