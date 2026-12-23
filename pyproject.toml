@@ -57,3 +57,8 @@ convention = "google"
 [tool.ty.src]
 include = ['src/**/*.py']
 exclude = ['**/tests/**']
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: marks tests as slow",
+]
