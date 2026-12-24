@@ -6,23 +6,6 @@ from src.Assignment2.task_3.control_flow import classify_number, factorial
 import pytest
 
 
-@pytest.fixture(scope="session", autouse=True)
-def test_setup():
-    print("Test Execution Started")
-
-    yield
-
-    print("Test Execution Ended")
-
-@pytest.fixture(autouse=True)
-def test_entry():
-    print("Function test Starts")
-
-    yield
-
-    print("Function test ends")
-
-
 def test_classify_number() -> None:
     """Contains the test for classifing the number."""
     assert classify_number(0) == "Zero"

@@ -1,6 +1,36 @@
 """Contains configuration of the pytest."""
 
+from collections.abc import Generator
+
 import pytest
+
+
+@pytest.fixture(scope="session", autouse=True)
+def test_setup() -> Generator:
+    """Test setup done only once.
+
+    Yields:
+        Generator: Yeilds.
+    """
+    print("Test Execution Started")
+
+    yield
+
+    print("Test Execution Ended")
+
+
+@pytest.fixture(autouse=True)
+def test_entry() -> Generator:
+    """Runs on every function run.
+
+    Yields:
+        Generator: Yields.
+    """
+    print("Function test Starts")
+
+    yield
+
+    print("Function test ends")
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
